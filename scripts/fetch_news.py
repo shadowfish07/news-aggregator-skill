@@ -310,40 +310,6 @@ def fetch_v2ex(limit=5, keyword=None):
         return filter_items(items, keyword)[:limit]
     except: return []
 
-def fetch_tencent(limit=5, keyword=None):
-    try:
-        url = "https://i.news.qq.com/web_backend/v2/getTagInfo?tagId=aEWqxLtdgmQ%3D"
-        data = requests.get(url, headers={"Referer": "https://news.qq.com/"}, timeout=10).json()
-        items = []
-        for news in data['data']['tabs'][0]['articleList']:
-            items.append({
-                "source": "Tencent News", 
-                "title": news['title'], 
-                "url": news.get('url') or news.get('link_info', {}).get('url'),
-                "time": news.get('pub_time', '') or news.get('publish_time', '')
-            })
-        return filter_items(items, keyword)[:limit]
-    except: return []
-
-def fetch_wallstreetcn(limit=5, keyword=None):
-    try:
-        url = "https://api-one.wallstcn.com/apiv1/content/information-flow?channel=global-channel&accept=article&limit=30"
-        data = requests.get(url, timeout=10).json()
-        items = []
-        for item in data['data']['items']:
-            res = item.get('resource')
-            if res and (res.get('title') or res.get('content_short')):
-                 ts = res.get('display_time', 0)
-                 time_str = datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M') if ts else ""
-                 items.append({
-                     "source": "Wall Street CN", 
-                     "title": res.get('title') or res.get('content_short'), 
-                     "url": res.get('uri'),
-                     "time": time_str
-                 })
-        return filter_items(items, keyword)[:limit]
-    except: return []
-
 def fetch_producthunt(limit=5, keyword=None):
     try:
         # Using RSS for speed and reliability without API key
@@ -373,8 +339,7 @@ def main():
     parser = argparse.ArgumentParser()
     sources_map = {
         'hackernews': fetch_hackernews, 'weibo': fetch_weibo, 'github': fetch_github,
-        '36kr': fetch_36kr, 'v2ex': fetch_v2ex, 'tencent': fetch_tencent,
-        'wallstreetcn': fetch_wallstreetcn, 'producthunt': fetch_producthunt
+        '36kr': fetch_36kr, 'v2ex': fetch_v2ex, 'producthunt': fetch_producthunt
     }
     
     parser.add_argument('--source', default='all', help='Source(s) to fetch from (comma-separated)')

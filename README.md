@@ -11,12 +11,12 @@
 
 ## 📚 聚合信源
 
-覆盖全球 8 大主流高价值信息渠道：
+覆盖全球 6 大主流高价值信息渠道：
 
 - **全球科技**：Hacker News, Product Hunt
 - **开源社区**：GitHub Trending, V2EX
-- **中国创投**：36Kr, 腾讯新闻科技频道
-- **社会/金融**：微博热搜, 华尔街见闻
+- **中国创投**：36Kr
+- **社会热点**：微博热搜
 
 ## 📥 安装指南
 
@@ -106,8 +106,6 @@ pip install -r requirements.txt
 | **GitHub Trending** | `github` | Open Source |
 | **Product Hunt** | `producthunt` | New Products |
 | **36Kr** | `36kr` | China VC |
-| **Tencent News** | `tencent` | General Tech |
 | **Weibo** | `weibo` | Social Trends |
-| **WallStreetCN** | `wallstreetcn` | Finance |
 | **V2EX** | `v2ex` | Dev Community |
 

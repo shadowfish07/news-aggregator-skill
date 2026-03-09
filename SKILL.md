@@ -1,6 +1,6 @@
 ---
 name: news-aggregator-skill
-description: "Comprehensive news aggregator that fetches, filters, and deeply analyzes real-time content from 8 major sources: Hacker News, GitHub Trending, Product Hunt, 36Kr, Tencent News, WallStreetCN, V2EX, and Weibo. Best for 'daily scans', 'tech news briefings', 'finance updates', and 'deep interpretations' of hot topics."
+description: "Comprehensive news aggregator that fetches, filters, and deeply analyzes real-time content from 6 major sources: Hacker News, GitHub Trending, Product Hunt, 36Kr, V2EX, and Weibo. Best for 'daily scans', 'tech news briefings', and 'deep interpretations' of hot topics."
 ---
 
 # News Aggregator Skill
@@ -58,7 +58,7 @@ python3 scripts/fetch_news.py --source all --limit 10 --keyword "DeepSeek" --dee
 
 **Arguments:**
 
-- `--source`: One of `hackernews`, `weibo`, `github`, `36kr`, `producthunt`, `v2ex`, `tencent`, `wallstreetcn`, `all`.
+- `--source`: One of `hackernews`, `weibo`, `github`, `36kr`, `producthunt`, `v2ex`, `all`.
 - `--limit`: Max items per source (default 10).
 - `--keyword`: Comma-separated filters (e.g. "AI,GPT").
 - `--deep`: **[NEW]** Enable deep fetching. Downloads and extracts the main text content of the articles.
@@ -112,7 +112,7 @@ If the user requests a specific time window (e.g., "past X hours") and the resul
 - **Structure**:
     - **Global Headlines**: **Top 15-20** critical stories across all domains. (For Global Scan, aim for comprehensive coverage, not just a few highlights).
     - **Tech & AI**: Specific section for AI, LLM, and Tech items.
-    - **Finance / Social**: Other strong categories if relevant.
+    - **Social**: Other strong categories if relevant.
 - **Item Format Template (STRICT)**:
     *Switching to List Format for better rendering. Do NOT use Blockquotes (>).*
     ```markdown
